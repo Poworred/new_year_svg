@@ -1,0 +1,69 @@
+:root {
+    --bg-color: #080808;
+    --accent-primary: #39ff14; /* Neon Lime */
+    --accent-secondary: #00e5ff; /* Cyan Tech */
+    --accent-tertiary: #ff007f; /* Magenta Flash */
+    --text-primary: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.6);
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+.viewport {
+    width: 100vw;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Spec 6.2.1 d: 零高容器 */
+.zero-height-wrap {
+    height: 0;
+    overflow: visible;
+    position: relative;
+    z-index: 10;
+}
+
+.svg-container {
+    width: 100%;
+    display: block;
+}
+
+/* Fast-flash text animations */
+.flash-text {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+}
+
+.highlight-border {
+    stroke: var(--accent-primary);
+    stroke-width: 2;
+    fill: none;
+}
+
+/* Interaction Cues */
+.touch-hint {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0.4; transform: scale(1); }
+}

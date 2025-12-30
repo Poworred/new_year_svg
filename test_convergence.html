@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Convergence Tech Prototype</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 375px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Spec 6.2.1 d: 零高容器 */
+        .zero-height {
+            height: 0;
+            overflow: visible;
+        }
+
+        .label {
+            padding: 10px;
+            font-family: sans-serif;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="label">Convergence Media SVG Prototype</div>
+
+    <div class="container">
+        <!-- Section 1: Base Visibility -->
+        <svg viewBox="0 0 375 200" style="display: block; width: 100%; background: #121212;">
+            <text x="50%" y="50%" fill="white" font-size="24" text-anchor="middle" dominant-baseline="middle">Evolution
+                of Media</text>
+        </svg>
+
+        <!-- Section 2: Zero-height Container + Extension Extension -->
+        <div class="zero-height">
+            <svg viewBox="0 0 375 0" style="display: block; width: 100%; overflow: visible;">
+                <!-- Height extension animation -->
+                <rect width="375" height="0" fill="#00f2ff">
+                    <animate attributeName="height" from="0" to="400" dur="0.8s" begin="click" fill="freeze"
+                        calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1" />
+                </rect>
+
+                <!-- Content inside extension -->
+                <g opacity="0">
+                    <text x="50%" y="200" fill="#121212" font-size="20" text-anchor="middle">「Beyond the Limits」</text>
+                    <text x="50%" y="250" fill="#121212" font-size="16" text-anchor="middle">| Fusion of Content
+                        |</text>
+                    <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="click + 0.4s" fill="freeze" />
+                </g>
+
+                <!-- Trigger UI -->
+                <rect x="137.5" y="-30" width="100" height="40" rx="20" fill="#ff00ff" cursor="pointer"
+                    pointer-events="all">
+                    <!-- Penetration logic: after click, this trigger becomes non-interactive -->
+                    <set attributeName="pointer-events" to="none" begin="click" />
+                    <set attributeName="opacity" to="0" begin="click" />
+                </rect>
+                <text x="187.5" y="-10" fill="white" text-anchor="middle" pointer-events="none">Tap to Expand</text>
+            </svg>
+        </div>
+
+        <!-- Spacer to simulate content below which might be pushed or overlaid -->
+        <div style="height: 50px;"></div>
+    </div>
+
+    <div class="label" style="margin-top: 50px;">
+        Key Mechanics Tested:<br>
+        1. 伸长 (Extension): animate height on click<br>
+        2. 穿透 (Penetration): pointer-events="none" after trigger<br>
+        3. 零高容器 (Zero-height): stacking svg layers<br>
+        4. 行文规范: 「」 and ｜
+    </div>
+</body>
+
+</html>

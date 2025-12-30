@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家园工作室｜新年快闪开屏</title>
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #000000; overflow: hidden;">
+    <!-- 
+        融媒体 SVG 交互设计容器 (T/CASME 1609—2024)
+        画布尺寸: 1080 x 1920 (高度自适应微信全屏)
+        技术特征: 
+        1. 零 ID 引用，规避安卓端标识符冲突。
+        2. 零 <style> 标签，确保微信公众号环境不被过滤。
+        3. 零 JavaScript，纯声明式动画。
+    -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1080 1920"
+        style="background-color: #000000; display: block; width: 100%;">
+
+        <!-- ==============================================
+             SCENE 1: 倒计时 (0.0s - 0.8s)
+             ============================================== -->
+        <g style="display: inline;">
+            <set attributeName="display" to="none" begin="0.8s" />
+
+            <!-- 2024 (0.0s - 0.4s) -->
+            <g style="display: inline;">
+                <set attributeName="display" to="none" begin="0.4s" />
+                <text x="540" y="960" fill="#FFFFFF" font-size="240" font-weight="900" text-anchor="middle" dy="0.35em"
+                    style="font-family: sans-serif;">2024</text>
+            </g>
+
+            <!-- 2025 (0.4s - 0.8s) -->
+            <g style="display: none;">
+                <set attributeName="display" to="inline" begin="0.4s" />
+                <text x="540" y="960" fill="#FFFFFF" font-size="240" font-weight="900" text-anchor="middle" dy="0.35em"
+                    style="font-family: sans-serif;">2025</text>
+            </g>
+        </g>
+
+        <!-- ==============================================
+             SCENE 2: 工作室亮相 (0.8s - 1.5s)
+             ============================================== -->
+        <g style="display: none;">
+            <set attributeName="display" to="inline" begin="0.8s" />
+            <set attributeName="display" to="none" begin="1.5s" />
+
+            <!-- 缩放回弹组 -->
+            <g transform="translate(540 960)">
+                <text x="0" y="0" fill="#FFFFFF" font-size="70" font-weight="bold" text-anchor="middle" dy="0.35em"
+                    style="font-family: sans-serif;">
+                    南昌大学 · 家园工作室
+                </text>
+                <animateTransform attributeName="transform" type="scale" additive="sum" values="0; 1.2; 1" dur="0.7s"
+                    begin="0.8s" calcMode="spline" keyTimes="0; 0.7; 1" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"
+                    fill="freeze" />
+            </g>
+        </g>
+
+        <!-- ==============================================
+             SCENE 3: SLOGAN 滑入 (1.5s - 2.2s)
+             ============================================== -->
+        <g style="display: none;">
+            <set attributeName="display" to="inline" begin="1.5s" />
+            <set attributeName="display" to="none" begin="2.2s" />
+
+            <!-- 家园蓝 #008CBA | 左侧滑入 -->
+            <g transform="translate(-1080 0)">
+                <text x="540" y="960" fill="#008CBA" font-size="60" font-weight="bold" text-anchor="middle" dy="0.35em"
+                    style="font-family: sans-serif;">
+                    在这里，代码是有温度的
+                </text>
+                <animateTransform attributeName="transform" type="translate" additive="sum" from="-1080,0" to="0,0"
+                    dur="0.7s" begin="1.5s" calcMode="spline" keyTimes="0; 1" keySplines="0.4 0 0.2 1" fill="freeze" />
+            </g>
+        </g>
+
+        <!-- ==============================================
+             SCENE 4: 新年祝福冲击 (2.2s - 3.2s)
+             ============================================== -->
+        <g style="display: none;">
+            <set attributeName="display" to="inline" begin="2.2s" />
+            <set attributeName="display" to="none" begin="3.2s" />
+
+            <!-- 背景白闪 (模拟快闪拍摄) -->
+            <rect width="1080" height="1920" fill="#FFFFFF" opacity="0">
+                <animate attributeName="opacity" values="0; 1; 0" dur="0.2s" begin="2.2s" fill="freeze" />
+            </rect>
+
+            <!-- 祝福文字冲击 -->
+            <g transform="translate(540 960)">
+                <text x="0" y="0" fill="#FF0000" font-size="100" font-weight="900" text-anchor="middle" dy="0.35em"
+                    style="font-family: sans-serif;">
+                    祝你新年快乐！
+                </text>
+                <animateTransform attributeName="transform" type="scale" additive="sum" values="3; 0.8; 1" dur="1s"
+                    begin="2.2s" calcMode="spline" keyTimes="0; 0.3; 1" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"
+                    fill="freeze" />
+            </g>
+        </g>
+
+        <!-- ==============================================
+             SCENE 5: 落版 (3.2s - 5.0s)
+             ============================================== -->
+        <g style="display: none;">
+            <set attributeName="display" to="inline" begin="3.2s" />
+
+            <!-- Studio Logo Integration -->
+            <image href="logo.png" x="390" y="700" width="300" height="300" opacity="0">
+                <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="3.2s" fill="freeze" />
+                <animateTransform attributeName="transform" type="scale" additive="sum" values="0.8; 1" dur="0.8s"
+                    begin="3.2s" calcMode="spline" keyTimes="0; 1" keySplines="0.4 0 0.2 1" fill="freeze" />
+            </image>
+
+            <!-- NCU HOME 渐显 -->
+            <text x="540" y="1150" fill="#FFFFFF" font-size="80" font-weight="900" text-anchor="middle" dy="0.35em"
+                style="font-family: sans-serif; opacity: 0;">
+                NCU HOME
+                <animate attributeName="opacity" from="0" to="1" dur="1.2s" begin="3.5s" fill="freeze" />
+                <animateTransform attributeName="transform" type="translate" additive="sum" from="0,100" to="0,0"
+                    dur="1.2s" begin="3.5s" calcMode="spline" keyTimes="0; 1" keySplines="0.4 0 0.2 1" fill="freeze" />
+            </text>
+
+            <!-- 底部标点规范演示 -->
+            <text x="540" y="1800" fill="rgba(255,255,255,0.3)" font-size="36" text-anchor="middle"
+                style="font-family: sans-serif;">
+                「家园工作室 · 与你同行」
+            </text>
+        </g>
+
+    </svg>
+</body>
+
+</html>
